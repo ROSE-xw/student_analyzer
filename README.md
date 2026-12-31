@@ -17,6 +17,11 @@ make
 ./student_analyzer ~/linux_project/data/students.txt
 ```
 
+## 新增功能
+
+统计并输出成绩文件中的非空行数量。空行指不包含任何字符，或只包含空格、
+制表符等空白字符的行。
+
 ## 清理编译产物
 
 ```bash

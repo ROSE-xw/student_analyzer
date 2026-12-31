@@ -14,5 +14,6 @@ typedef struct {
 int read_students(const char *filename, Student students[], int *count);
 void analyze_students(const Student students[], int count);
 void sort_students(Student students[], int count);
+int count_non_empty_lines(const char *filename);
 
 #endif

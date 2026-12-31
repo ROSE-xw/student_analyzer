@@ -29,7 +29,33 @@ void analyze_students(const Student students[], int count)
 
     average = (double)sum / count;
     printf("学生人数: %d\n", count);
-    printf("平均成绩: %.2f\n", average);
+    printf("平均分: %.2f\n", average);
     printf("最高分: %d\n", max);
     printf("最低分: %d\n", min);
+}
+
+int count_non_empty_lines(const char *filename)
+{
+    FILE *fp;
+    char line[512];
+    int count = 0;
+
+    fp = fopen(filename, "r");
+    if (fp == NULL) {
+        printf("错误：无法打开文件 %s\n", filename);
+        return -1;
+    }
+
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        char *p = line;
+        while (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r') {
+            p++;
+        }
+        if (*p != '\0') {
+            count++;
+        }
+    }
+
+    fclose(fp);
+    return count;
 }
